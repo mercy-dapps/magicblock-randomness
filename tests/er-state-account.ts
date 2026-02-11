@@ -42,7 +42,6 @@ describe("er-state-account", () => {
   )[0];
 
   it("Is initialized!", async () => {
-    // Add your test here.
     const tx = await program.methods
       .initialize()
       .accountsPartial({
@@ -56,13 +55,15 @@ describe("er-state-account", () => {
 
   it("Update State!", async () => {
     const tx = await program.methods
-      .update(0)
+      .update(2)
       .accountsPartial({
         user: anchor.Wallet.local().publicKey,
         userAccount: userAccount,
       })
       .rpc();
     console.log("\nUser Account State Updated: ", tx);
+
+    await new Promise((resolve) => setTimeout(resolve, 5_000));
 
     const userAccountData = await program.account.userAccount.fetch(
       userAccount,
@@ -87,7 +88,7 @@ describe("er-state-account", () => {
 
   it("Update State and Commit to Base Layer!", async () => {
     let tx = await program.methods
-      .updateCommit(0)
+      .updateCommit(7)
       .accountsPartial({
         user: providerEphemeralRollup.wallet.publicKey,
         userAccount: userAccount,
@@ -109,6 +110,14 @@ describe("er-state-account", () => {
     );
 
     console.log("\nUser Account State Updated: ", txHash);
+
+    await new Promise((resolve) => setTimeout(resolve, 15_000));
+
+    const userAccountData = await program.account.userAccount.fetch(
+      userAccount,
+    );
+
+    console.log("data", userAccountData.data);
   });
 
   it("Commit and undelegate from Ephemeral Rollup!", async () => {
@@ -146,7 +155,7 @@ describe("er-state-account", () => {
 
   it("Update State!", async () => {
     let tx = await program.methods
-      .update(0)
+      .update(5)
       .accountsPartial({
         user: anchor.Wallet.local().publicKey,
         userAccount: userAccount,
