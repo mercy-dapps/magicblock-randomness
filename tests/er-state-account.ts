@@ -56,13 +56,19 @@ describe("er-state-account", () => {
 
   it("Update State!", async () => {
     const tx = await program.methods
-      .update(new anchor.BN(42))
+      .update(0)
       .accountsPartial({
         user: anchor.Wallet.local().publicKey,
         userAccount: userAccount,
       })
       .rpc();
     console.log("\nUser Account State Updated: ", tx);
+
+    const userAccountData = await program.account.userAccount.fetch(
+      userAccount,
+    );
+
+    console.log("data", userAccountData.data);
   });
 
   it("Delegate to Ephemeral Rollup!", async () => {
@@ -81,7 +87,7 @@ describe("er-state-account", () => {
 
   it("Update State and Commit to Base Layer!", async () => {
     let tx = await program.methods
-      .updateCommit(new anchor.BN(43))
+      .updateCommit(0)
       .accountsPartial({
         user: providerEphemeralRollup.wallet.publicKey,
         userAccount: userAccount,
@@ -140,7 +146,7 @@ describe("er-state-account", () => {
 
   it("Update State!", async () => {
     let tx = await program.methods
-      .update(new anchor.BN(45))
+      .update(0)
       .accountsPartial({
         user: anchor.Wallet.local().publicKey,
         userAccount: userAccount,

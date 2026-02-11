@@ -2,6 +2,7 @@
 #![allow(deprecated)]
 
 use anchor_lang::prelude::*;
+use anchor_lang::instruction;
 use ephemeral_rollups_sdk::anchor::ephemeral;
 
 mod state;
@@ -9,7 +10,7 @@ mod instructions;
 
 use instructions::*;
 
-declare_id!("9hG187VazKdEZcYbsEcoPuPEWwkfF9HccUDTAJzuEcg3");
+declare_id!("E8fDP77vGdb7D2HAQR8inzjHBFXZY6dGwtKBxGMwyVQN");
 
 #[ephemeral]
 #[program]
@@ -23,13 +24,19 @@ pub mod er_state_account {
         Ok(())
     }
 
-    pub fn update(ctx: Context<UpdateUser>, new_data: u64) -> Result<()> {
-        ctx.accounts.update(new_data)?;
+    pub fn update(ctx: Context<UpdateUser>, client_seed: u8) -> Result<()> {
+        ctx.accounts.update(client_seed)?;
         
         Ok(())
     }
 
-    pub fn update_commit(ctx: Context<UpdateCommit>, new_data: u64) -> Result<()> {
+    pub fn update_user_callback(ctx: Context<UpdateUserCallback>, randomness: [u8; 32],) -> Result<()> {
+        ctx.accounts.update_user_callback(randomness)?;
+        
+        Ok(())
+    }
+
+    pub fn update_commit(ctx: Context<UpdateCommit>, new_data: u8) -> Result<()> {
         ctx.accounts.update_commit(new_data)?;
         
         Ok(())
