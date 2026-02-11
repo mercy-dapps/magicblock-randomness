@@ -62,14 +62,6 @@ describe("er-state-account", () => {
       })
       .rpc();
     console.log("\nUser Account State Updated: ", tx);
-
-    await new Promise((resolve) => setTimeout(resolve, 5_000));
-
-    const userAccountData = await program.account.userAccount.fetch(
-      userAccount,
-    );
-
-    console.log("data", userAccountData.data);
   });
 
   it("Delegate to Ephemeral Rollup!", async () => {
@@ -111,13 +103,10 @@ describe("er-state-account", () => {
 
     console.log("\nUser Account State Updated: ", txHash);
 
-    await new Promise((resolve) => setTimeout(resolve, 15_000));
+    await new Promise((resolve) => setTimeout(resolve, 5_000));
 
-    const userAccountData = await program.account.userAccount.fetch(
-      userAccount,
-    );
-
-    console.log("data", userAccountData.data);
+    const account = await program.account.userAccount.fetch(userAccount);
+    console.log("Random value :", account.data.toString());
   });
 
   it("Commit and undelegate from Ephemeral Rollup!", async () => {
@@ -151,6 +140,11 @@ describe("er-state-account", () => {
     );
 
     console.log("\nUser Account Undelegated: ", txHash);
+
+    await new Promise((resolve) => setTimeout(resolve, 5_000));
+
+    const account = await program.account.userAccount.fetch(userAccount);
+    console.log("Random value :", account.data.toString());
   });
 
   it("Update State!", async () => {
